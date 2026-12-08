@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 0 the doubled word is empty. Same-rank entries agree because each rank maps to one value.",
+      "clause": "doubled-words-and-nonnesting",
+      "conclusion": "The exclusions express the nonnesting condition on the entire word.",
+      "definitions": "List.range' 1 n and flatMap give exactly two copies of every label. A nesting has rank word 1221 or 2112.",
+      "dependencies": "List.Perm, List.Sublist and the rank witness use Mathlib. The admissible sets are finite by finite permutations.",
+      "hypotheses": "The permutation relation forbids extra letters and enforces multiplicity two.",
+      "nonvacuity": "At n = 2 the nonnesting doubled words are 1122, 1212, 2121 and 2211.",
+      "quantifiers": "All n ≥ 0 and all finite words on the multiset are covered.",
+      "scope_and_credit": "Elizalde–Luo §1 defines the doubled multiset and nonnesting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fewer than three labels makes the avoidance condition automatic.",
+      "clause": "classical-132-avoidance",
+      "conclusion": "No 132 occurrence exists in the counted word.",
+      "definitions": "With v₁ < v₂ < v₃, a sublist [v₁,v₃,v₂] exists exactly when wᵢ < wₖ < wⱼ for i < j < k.",
+      "dependencies": "The list of selected ranks has maximum 3, and each of ranks 1, 2 and 3 is used.",
+      "hypotheses": "Occurrences are classical subsequences, and the forbidden pattern has three distinct ranks.",
+      "nonvacuity": "The word 132132 has no nesting, but fails the 132 exclusion.",
+      "quantifiers": "The test ranges over all increasing triples of positions.",
+      "scope_and_credit": "This is the singleton 132 branch in v1 Problem 1. The complement symmetry is in Archer–Laudone’s introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the equation reduces to P(0) − 1 = 0.",
+      "clause": "ordinary-counting-series-and-cubic",
+      "conclusion": "The coefficients of P³, P², P and the constant-in-P term are x³, −(x³+3x²+x), 2x²−x+1 and x−1.",
+      "definitions": "P has coefficient the finite cardinality at size n. X is the formal variable.",
+      "dependencies": "Mathlib PowerSeries ℤ. The coefficient identities in the paper are combinatorial, with elimination verified separately under those hypotheses.",
+      "hypotheses": "Each degree n counts words of length 2n, with all three exclusions from Target.lean.",
+      "nonvacuity": "The positive-degree counts match the v1 sequence and Archer–Laudone’s printed expansion.",
+      "quantifiers": "Every degree n ≥ 0 is covered by the equality in the formal power-series ring.",
+      "scope_and_credit": "Archer–Laudone arXiv:2502.13309v2 Theorem 2.8 and ECA 6(1) Theorem 2.2 give the cubic for 231. Label complementation transports the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word supplies the initial term at n = 0.",
+      "clause": "constant-and-coefficient-uniqueness",
+      "conclusion": "The equation gives the required expression for the full sequence by recursion.",
+      "definitions": "PowerSeries.mk reads the size-n count at degree n. Every term involving P besides P itself has a positive factor X.",
+      "dependencies": "The local Lean check proves constant coefficient 1 and uniqueness of any solution of the cubic.",
+      "hypotheses": "Ordinary power series have only nonnegative powers. The coefficient of P itself is 1.",
+      "nonvacuity": "The resulting initial coefficients beginning at n = 0 are 1, 1, 4, 17 and 77.",
+      "quantifiers": "For each natural n, degree n determines the coefficient uniquely from all preceding degrees.",
+      "scope_and_credit": "The recursion answers precisely the 132 enumeration asked by Elizalde and Luo.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d6301e75af3866bcdb994574bcf01af1b17344de58207b0b3f6721d88153c30",
+  "repository": "lean4human/L4H-20261208-045417-CA46-ElizaldeLuoNonnesting132Enumeration",
+  "reviewer_operation": "site-review-DFdN34CxWpm7qzZEpb-68fX9sLjdGV3lma9tJtP0vHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 Problem 1 text and its tabulated coefficients establish the original scope. Section 1 defines nesting by avoidance of 1221 and 2112, and v6 §2.1 explicitly credits the resolution. The complement i ↦ n + 1 − i is an involution on the doubled multiset. It fixes arc positions, exchanges 1221 with 2112, and transforms the ranks of 231 into 132. Hence the written cubic for 231 applies coefficientwise to 132 in the same ordinary series. The exact frozen Lean target expresses that identity. Its constant term and coefficient recursion determine the full count at every size. The source review establishes the proposition’s correspondence with the literature.",
+  "source_digest": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2",
+  "target_id": "proposition"
+}

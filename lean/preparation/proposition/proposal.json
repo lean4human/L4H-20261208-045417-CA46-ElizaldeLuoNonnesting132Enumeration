@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $c_n(132)$ count words on the multiset $\\{1,1,2,2,\\ldots,n,n\\}$ that avoid the classical patterns $1221$, $2112$, and $132$. The first two exclusions define nonnesting.",
+      "id": "doubled-words-and-nonnesting",
+      "lean_fragment": "word.Perm ((List.range' 1 n).flatMap fun i => [i, i])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Avoiding $132$ means that no indices $i<j<k$ satisfy $w_i<w_k<w_j$.",
+      "id": "classical-132-avoidance",
+      "lean_fragment": "¬ occurs [1, 3, 2] word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find an expression for $c_n(132)$. Prove that its ordinary generating function $P(x)=\\sum_{n\\ge 0}c_n(132)x^n$ satisfies the cubic from Archer and Laudone's theorem:\n\n$$\nx^3P(x)^3-(x^3+3x^2+x)P(x)^2+(2x^2-x+1)P(x)+x-1=0.\n$$",
+      "id": "ordinary-counting-series-and-cubic",
+      "lean_fragment": "x ^ 3 * P ^ 3 - (x ^ 3 + 3 * x ^ 2 + x) * P ^ 2 +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty word gives $P(0)=1$. The cubic determines every coefficient since the coefficient of $x^n$ contains the new coefficient $[x^n]P(x)$ with multiplier $1$, and every other term involving $P$ uses lower degrees.",
+      "id": "constant-and-coefficient-uniqueness",
+      "lean_fragment": "PowerSeries.mk fun n => ((avoiders n).ncard : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-904d2254dc473e87f3df200a80ae19bad8d9779b",
+  "reading": {
+    "en": {
+      "contribution": "The cubic recursively determines every coefficient of the ordinary counting series of that class.",
+      "credit": "Sergi Elizalde and Amya Luo posed Problem 1 in arXiv:2412.00336v1. Kassie Archer and Robert P. Laudone gave the written cubic in arXiv:2502.13309v2, Theorem 2.8. Label complementation transfers their 231 enumeration to 132.",
+      "motivation": "Elizalde and Luo asked for the enumeration of nonnesting permutations that avoid the single classical pattern 132.",
+      "statement": "For each integer $n\\ge 0$, let $c_n(132)$ count words on the multiset $\\{1,1,2,2,\\ldots,n,n\\}$ that avoid the classical patterns $1221$, $2112$, and $132$. The first two exclusions define nonnesting. Avoiding $132$ means that no indices $i<j<k$ satisfy $w_i<w_k<w_j$.\n\nFind an expression for $c_n(132)$. Prove that its ordinary generating function $P(x)=\\sum_{n\\ge 0}c_n(132)x^n$ satisfies the cubic from Archer and Laudone's theorem:\n\n$$\nx^3P(x)^3-(x^3+3x^2+x)P(x)^2+(2x^2-x+1)P(x)+x-1=0.\n$$\n\nThe empty word gives $P(0)=1$. The cubic determines every coefficient since the coefficient of $x^n$ contains the new coefficient $[x^n]P(x)$ with multiplier $1$, and every other term involving $P$ uses lower degrees.",
+      "title": "Elizalde–Luo Problem 1 on enumerating 132-avoiding nonnesting permutations"
+    },
+    "zh": {
+      "contribution": "三次方程递归确定该类普通生成函数的每个系数。",
+      "credit": "Sergi Elizalde 与 Amya Luo 于 2024 年提出此问，Kassie Archer 与 Robert P. Laudone 于 2025 年给出书面解答。arXiv:2502.13309v2 定理 2.8 的 231 类通过逐字取补转为 132 类。",
+      "motivation": "Elizalde 与 Luo 在初版问题 1 中询问避免三字模式 132 的非嵌套排列计数。",
+      "statement": "对每个整数 $n\\ge 0$，记 $c_n(132)$ 为多重集 $\\{1,1,2,2,\\ldots,n,n\\}$ 的排列中同时避免经典模式 $1221$、$2112$ 和 $132$ 的词数。避免前两个模式就是非嵌套。避免 $132$ 即不存在满足 $w_i<w_k<w_j$ 的下标 $i<j<k$。\n\n求 $c_n(132)$ 的表达式。证明其普通生成函数 $P(x)=\\sum_{n\\ge 0}c_n(132)x^n$ 满足 Archer 与 Laudone 的定理给出的三次方程：\n\n$$\nx^3P(x)^3-(x^3+3x^2+x)P(x)^2+(2x^2-x+1)P(x)+x-1=0.\n$$\n\n空词给出 $P(0)=1$。该方程确定所有系数，因为取 $x^n$ 的系数时，待求的 $[x^n]P(x)$ 的乘数是 $1$，其余含 $P$ 的项只涉及更低次系数。",
+      "title": "Elizalde–Luo 初版问题 1：避免 132 的非嵌套排列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-045417-CA46-ElizaldeLuoNonnesting132Enumeration",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the unique word is empty and the equation implies constant coefficient 1. At n = 1 and n = 2 no 132 occurrence is possible.",
+    "correspondence": {
+      "conclusion": "The integer ordinary series of distinct avoiding words satisfies the exact cubic of Archer–Laudone Theorem 2.8 after complementing labels.",
+      "correspondence": "The frozen manuscript and both translations describe the same multiset, avoidance and ordinary series as the official Target.lean. The polynomial has coefficient 1 on the newly extracted coefficient, so the cubic determines the requested enumeration.",
+      "definitions": "List.Perm expresses two copies of every label in 1 through n. List.Sublist and strictly increasing rank values express classical occurrence, including repeated letters. The exclusions 1221 and 2112 are precisely nested arcs.",
+      "hypotheses": "The size is an arbitrary natural n. The only additional forbidden pattern is 132, with no adjacency requirement.",
+      "reviewer": "site-review-DFdN34CxWpm7qzZEpb-68fX9sLjdGV3lma9tJtP0vHk",
+      "scope": "The other Problem 1 branch counts 123 and has a separate record. The Table 4 pattern sets, the joint 132/213 Fibonacci bijection and the noncrossing 132 count are distinct.",
+      "source_statement": "Elizalde–Luo arXiv:2412.00336v1, §4 Problem 1, “Find expressions for c_n(123) and c_n(132),” restricted to the second enumeration. v6 §2.1 identifies the Archer–Laudone solution."
+    },
+    "dependencies": "Frozen Target.lean and the finite-class, empty-word and root uniqueness checks compile on Lean 4.35.0 with the registered Mathlib pin. A separate conditional Lean theorem checks the elimination assuming the four counting identities. The counting proof is in the cited paper.",
+    "domains": "Letters, sizes and degrees are natural numbers. Counts are cardinalities of finite sets of List ℕ, cast to ℤ. The identity takes place in PowerSeries ℤ.",
+    "nonvacuity": "Independent enumeration yields 1, 1, 4, 17, 77, 367 for n = 0 through 5. For n = 3 the noncrossing class has 19 words. At n = 4 the nonnesting 123 class has 82 words.",
+    "preparer": "site-publication-904d2254dc473e87f3df200a80ae19bad8d9779b",
+    "reviewer": "site-review-DFdN34CxWpm7qzZEpb-68fX9sLjdGV3lma9tJtP0vHk",
+    "source_sha256": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2",
+    "target_digest": "5812b7e9ac414182ecc42b9bb83f6d277ed61c7fe24e0a578314cdeed7589ae8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergi Elizalde",
+      "Amya Luo"
+    ],
+    "locator": "arXiv:2412.00336v1, Section 4, Problem 1, the c_n(132) part. The revised account is in arXiv:2412.00336v6, Section 2.1, first paragraph.",
+    "path": "README.md",
+    "prior_credit": "Sergi Elizalde and Amya Luo posed the 132 enumeration in 2024. Kassie Archer and Robert P. Laudone solved it in 2025. Their Theorem 2.8 in arXiv:2502.13309v2 gives the nonnesting 231 generating function. Complementing every label i to n + 1 − i preserves nonnesting and carries 231 to 132, so the same equation counts the original class.\n\nSergi Elizalde 与 Amya Luo 于 2024 年提出 132 的枚举问题。Kassie Archer 与 Robert P. Laudone 于 2025 年求解。其 arXiv:2502.13309v2 定理 2.8 给出避免 231 的非嵌套排列生成函数。逐个将字母 i 换成 n + 1 − i 保持非嵌套，并把模式 231 变为 132，因此同一方程给出原类的计数。",
+    "revision": "904d2254dc473e87f3df200a80ae19bad8d9779b",
+    "sha256": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2"
+  },
+  "source_digest": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2",
+  "sources": {
+    "README.md": {
+      "sha256": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Range\nimport Mathlib.Data.Set.Card\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen PowerSeries\n\n/-- A realization of the pattern assigns increasing values to its ranks\n    and appears as a subsequence of the word. -/\ndef ElizaldeLuo132.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ word) ∧\n    (pattern.map value).Sublist word\n\n/-- Words on two copies of each letter from 1 through n with neither a nesting\n    nor an occurrence of 132. -/\ndef ElizaldeLuo132.avoiders (n : ℕ) : Set (List ℕ) :=\n  {word | word.Perm ((List.range' 1 n).flatMap fun i => [i, i]) ∧\n    ¬ occurs [1, 2, 2, 1] word ∧ ¬ occurs [2, 1, 1, 2] word ∧\n    ¬ occurs [1, 3, 2] word}\n\n/-- The ordinary counting series, with degree n indexing words of length 2n. -/\nnoncomputable def ElizaldeLuo132.series : PowerSeries ℤ :=\n  PowerSeries.mk fun n => ((avoiders n).ncard : ℤ)\n\n/-- The 132 part of Elizalde–Luo, arXiv:2412.00336v1, Problem 1.\n    Archer–Laudone, arXiv:2502.13309v2, Theorem 2.8 gives the cubic for\n    231. Complementing the labels carries 231 to 132 and preserves nesting. -/\ndef wishpool_target_prop : Prop :=\n  let x : PowerSeries ℤ := X\n  let P := ElizaldeLuo132.series\n  x ^ 3 * P ^ 3 - (x ^ 3 + 3 * x ^ 2 + x) * P ^ 2 +\n    (2 * x ^ 2 - x + 1) * P + x - 1 = 0\n",
+    "state": "preparing",
+    "target_digest": "5812b7e9ac414182ecc42b9bb83f6d277ed61c7fe24e0a578314cdeed7589ae8"
+  },
+  "target_id": "proposition"
+}
