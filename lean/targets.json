@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-045417-CA46-ElizaldeLuoNonnesting132Enumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $c_n(132)$ count words on the multiset $\\{1,1,2,2,\\ldots,n,n\\}$ that avoid the classical patterns $1221$, $2112$, and $132$. The first two exclusions define nonnesting. Avoiding $132$ means that no indices $i<j<k$ satisfy $w_i<w_k<w_j$.\n\nFind an expression for $c_n(132)$. Prove that its ordinary generating function $P(x)=\\sum_{n\\ge 0}c_n(132)x^n$ satisfies the cubic from Archer and Laudone's theorem:\n\n$$\nx^3P(x)^3-(x^3+3x^2+x)P(x)^2+(2x^2-x+1)P(x)+x-1=0.\n$$\n\nThe empty word gives $P(0)=1$. The cubic determines every coefficient since the coefficient of $x^n$ contains the new coefficient $[x^n]P(x)$ with multiplier $1$, and every other term involving $P$ uses lower degrees.",
+          "title": "Elizalde–Luo Problem 1 on enumerating 132-avoiding nonnesting permutations",
+          "value": "The cubic yields every coefficient of the ordinary counting series for nonnesting 132-avoiders and identifies the sequence as OEIS A383770."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，记 $c_n(132)$ 为多重集 $\\{1,1,2,2,\\ldots,n,n\\}$ 的排列中同时避免经典模式 $1221$、$2112$ 和 $132$ 的词数。避免前两个模式就是非嵌套。避免 $132$ 即不存在满足 $w_i<w_k<w_j$ 的下标 $i<j<k$。\n\n求 $c_n(132)$ 的表达式。证明其普通生成函数 $P(x)=\\sum_{n\\ge 0}c_n(132)x^n$ 满足 Archer 与 Laudone 的定理给出的三次方程：\n\n$$\nx^3P(x)^3-(x^3+3x^2+x)P(x)^2+(2x^2-x+1)P(x)+x-1=0.\n$$\n\n空词给出 $P(0)=1$。该方程确定所有系数，因为取 $x^n$ 的系数时，待求的 $[x^n]P(x)$ 的乘数是 $1$，其余含 $P$ 的项只涉及更低次系数。",
+          "title": "Elizalde–Luo 初版问题 1：避免 132 的非嵌套排列计数",
+          "value": "该三次方程逐项确定避免 132 的非嵌套排列计数，并将所得数列识别为 OEIS A383770。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Amya Luo"
+        ],
+        "locator": "arXiv:2412.00336v1, Section 4, Problem 1, the c_n(132) part. The revised account is in arXiv:2412.00336v6, Section 2.1, first paragraph.",
+        "path": "README.md",
+        "prior_credit": "Sergi Elizalde and Amya Luo posed the 132 enumeration in 2024. Kassie Archer and Robert P. Laudone solved it in 2025. Their Theorem 2.8 in arXiv:2502.13309v2 gives the nonnesting 231 generating function. Complementing every label i to n + 1 − i preserves nonnesting and carries 231 to 132, so the same equation counts the original class.\n\nSergi Elizalde 与 Amya Luo 于 2024 年提出 132 的枚举问题。Kassie Archer 与 Robert P. Laudone 于 2025 年求解。其 arXiv:2502.13309v2 定理 2.8 给出避免 231 的非嵌套排列生成函数。逐个将字母 i 换成 n + 1 − i 保持非嵌套，并把模式 231 变为 132，因此同一方程给出原类的计数。",
+        "revision": "904d2254dc473e87f3df200a80ae19bad8d9779b",
+        "sha256": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2"
+      },
+      "state": "preparing",
+      "target_digest": "5812b7e9ac414182ecc42b9bb83f6d277ed61c7fe24e0a578314cdeed7589ae8"
+    }
+  }
 }
