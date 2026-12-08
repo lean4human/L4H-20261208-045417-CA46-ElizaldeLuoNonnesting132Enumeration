@@ -24,6 +24,30 @@
           "value": "该三次方程逐项确定避免 132 的非嵌套排列计数，并将所得数列识别为 OEIS A383770。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the unique word is empty and the equation implies constant coefficient 1. At n = 1 and n = 2 no 132 occurrence is possible.",
+        "correspondence": {
+          "conclusion": "The integer ordinary series of distinct avoiding words satisfies the exact cubic of Archer–Laudone Theorem 2.8 after complementing labels.",
+          "correspondence": "The frozen manuscript and both translations describe the same multiset, avoidance and ordinary series as the official Target.lean. The polynomial has coefficient 1 on the newly extracted coefficient, so the cubic determines the requested enumeration.",
+          "definitions": "List.Perm expresses two copies of every label in 1 through n. List.Sublist and strictly increasing rank values express classical occurrence, including repeated letters. The exclusions 1221 and 2112 are precisely nested arcs.",
+          "hypotheses": "The size is an arbitrary natural n. The only additional forbidden pattern is 132, with no adjacency requirement.",
+          "reviewer": "site-review-DFdN34CxWpm7qzZEpb-68fX9sLjdGV3lma9tJtP0vHk",
+          "scope": "The other Problem 1 branch counts 123 and has a separate record. The Table 4 pattern sets, the joint 132/213 Fibonacci bijection and the noncrossing 132 count are distinct.",
+          "source_statement": "Elizalde–Luo arXiv:2412.00336v1, §4 Problem 1, “Find expressions for c_n(123) and c_n(132),” restricted to the second enumeration. v6 §2.1 identifies the Archer–Laudone solution."
+        },
+        "dependencies": "Frozen Target.lean and the finite-class, empty-word and root uniqueness checks compile on Lean 4.35.0 with the registered Mathlib pin. A separate conditional Lean theorem checks the elimination assuming the four counting identities. The counting proof is in the cited paper.",
+        "domains": "Letters, sizes and degrees are natural numbers. Counts are cardinalities of finite sets of List ℕ, cast to ℤ. The identity takes place in PowerSeries ℤ.",
+        "evidence": {
+          "audit_sha256": "176dd9965907e2b9fa15edf16f4c32e134bc2693799b5eb80f04de196d314f0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d6301e75af3866bcdb994574bcf01af1b17344de58207b0b3f6721d88153c30"
+        },
+        "nonvacuity": "Independent enumeration yields 1, 1, 4, 17, 77, 367 for n = 0 through 5. For n = 3 the noncrossing class has 19 words. At n = 4 the nonnesting 123 class has 82 words.",
+        "preparer": "site-publication-904d2254dc473e87f3df200a80ae19bad8d9779b",
+        "reviewer": "site-review-DFdN34CxWpm7qzZEpb-68fX9sLjdGV3lma9tJtP0vHk",
+        "source_sha256": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2",
+        "target_digest": "5812b7e9ac414182ecc42b9bb83f6d277ed61c7fe24e0a578314cdeed7589ae8"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "904d2254dc473e87f3df200a80ae19bad8d9779b",
         "sha256": "a89b4ccb5d754fe297febec69cba9bf40748cf0194d48da5831ea5be33acaff2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5812b7e9ac414182ecc42b9bb83f6d277ed61c7fe24e0a578314cdeed7589ae8"
     }
   }
